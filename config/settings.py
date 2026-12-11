@@ -69,6 +69,9 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
+# Motor principal del proyecto: MySQL.
+# DB_ENGINE=sqlite solo se usa para la demo pública en PythonAnywhere,
+# porque su plan gratuito no incluye MySQL. El código no cambia.
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
@@ -83,6 +86,13 @@ DATABASES = {
         },
     }
 }
+if os.getenv("DB_ENGINE", "mysql").lower() == "sqlite":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -98,5 +108,6 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
+STATIC_ROOT = BASE_DIR / "staticfiles"  # collectstatic (servidor de publicación)
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
