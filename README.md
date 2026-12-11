@@ -5,7 +5,8 @@ Aplicación web **única** de Odd Atelier Vet. El diseño y el menú lateral se 
 **Evidencia SENA:** GA8-220501096-AA1-EV01 · Módulos de software codificados y probados  
 **Proyecto:** Odd Atelier Vet · Clínica veterinaria  
 **Repositorio:** https://github.com/daniellarexx/Odd-Ateliervet  
-**Puerto de demo:** http://127.0.0.1:8000/
+**Aplicación en línea:** https://daniellarexx.pythonanywhere.com  
+**Puerto de demo local:** http://127.0.0.1:8000/
 
 ## Sitio HTML anterior
 
@@ -23,6 +24,10 @@ La carga estática original de este repositorio (Index.html, app.js, estilos.css
 | Medicamentos, Consultas | Interfaz Odd Atelier HTML/JS | **localStorage** |
 
 Cada app tiene `servicios.py`: es su contrato público. Los demás módulos solo usan esas funciones (nunca el modelo de otro módulo).
+
+## Aplicación publicada
+
+https://daniellarexx.pythonanywhere.com — el plan gratuito de PythonAnywhere no incluye MySQL, así que esa copia usa `DB_ENGINE=sqlite` (mismo código). El motor principal del proyecto es MySQL.
 
 ## Requisitos
 
