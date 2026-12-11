@@ -1,0 +1,5 @@
+<form method="get" class="buscador-django" role="search">
+    <input class="form-control" type="search" name="q" value="{{ q }}" placeholder="{{ placeholder|default:'Buscar…' }}">
+    <button class="btn btn-secondary" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+    {% if q %}<a class="btn btn-secondary" href="?">Limpiar</a>{% endif %}
+</form>

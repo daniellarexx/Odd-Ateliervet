@@ -1,0 +1,45 @@
+{% extends "atelier/base.html" %}
+{% block title %}Veterinarios · Odd Atelier Vet{% endblock %}
+{% block content %}
+<div class="modulo-django">
+<section class="card">
+    <div class="card-header">
+        <div>
+            <h2>Equipo veterinario</h2>
+            <p>{{ total }} registro{{ total|pluralize:"s" }} · 10 por página</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'veterinarios:crear' %}"><i class="fa-solid fa-plus"></i> Nuevo veterinario</a>
+    </div>
+    {% include "atelier/_buscador.html" with placeholder="Buscar por nombre, especialidad o correo" %}
+    {% if registros %}
+    <div class="table-container">
+        <table>
+            <thead><tr><th>Nombre</th><th>Especialidad</th><th>Teléfono</th><th>Correo</th><th>Estado</th><th>Citas</th><th>Acciones</th></tr></thead>
+            <tbody>
+            {% for v in registros %}
+            <tr>
+                <td><strong>{{ v.nombre }}</strong></td>
+                <td>{{ v.especialidad }}</td>
+                <td>{{ v.telefono }}</td>
+                <td>{{ v.correo }}</td>
+                <td>{% if v.activo %}<span class="badge-mysql">Activo</span>{% else %}<span class="badge-local">Inactivo</span>{% endif %}</td>
+                <td>{{ v.total_citas }}</td>
+                <td class="actions">
+                    <a href="{% url 'veterinarios:editar' v.pk %}">Editar</a>
+                    <a class="danger" href="{% url 'veterinarios:eliminar' v.pk %}">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "atelier/_paginacion.html" %}
+    {% else %}
+    <div class="empty-state vacio-django">
+        <strong>{% if q %}Sin resultados para “{{ q }}”{% else %}No hay veterinarios registrados{% endif %}</strong>
+        <a class="btn btn-primary" href="{% url 'veterinarios:crear' %}">Registrar veterinario</a>
+    </div>
+    {% endif %}
+</section>
+</div>
+{% endblock %}

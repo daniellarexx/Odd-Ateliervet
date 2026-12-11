@@ -9,8 +9,8 @@
         </div>
     </div>
     <p>
-        ¿Eliminar la cita de <strong>{{ cita.mascota }}</strong>
-        (propietario <strong>{{ cita.propietario }}</strong>)
+        ¿Eliminar la cita de <strong>{{ cita.mascota.nombre }}</strong>
+        (propietario <strong>{{ cita.mascota.propietario.nombre }}</strong>)
         del <strong>{{ cita.fecha|date:"d/m/Y" }}</strong>
         a las <strong>{{ cita.hora|time:"H:i" }}</strong>?
     </p>

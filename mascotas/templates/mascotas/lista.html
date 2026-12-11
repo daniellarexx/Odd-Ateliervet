@@ -1,0 +1,45 @@
+{% extends "atelier/base.html" %}
+{% block title %}Mascotas · Odd Atelier Vet{% endblock %}
+{% block content %}
+<div class="modulo-django">
+<section class="card">
+    <div class="card-header">
+        <div>
+            <h2>Gestión de mascotas</h2>
+            <p>{{ total }} registro{{ total|pluralize:"s" }} · 10 por página</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'mascotas:crear' %}"><i class="fa-solid fa-plus"></i> Nueva mascota</a>
+    </div>
+    {% include "atelier/_buscador.html" with placeholder="Buscar por nombre, especie, raza o propietario" %}
+    {% if registros %}
+    <div class="table-container">
+        <table>
+            <thead><tr><th>Nombre</th><th>Especie</th><th>Raza</th><th>Edad</th><th>Propietario</th><th>Citas</th><th>Acciones</th></tr></thead>
+            <tbody>
+            {% for m in registros %}
+            <tr>
+                <td><strong>{{ m.nombre }}</strong></td>
+                <td>{{ m.especie }}</td>
+                <td>{{ m.raza }}</td>
+                <td>{{ m.edad }}</td>
+                <td>{{ m.propietario.nombre }}</td>
+                <td>{{ m.total_citas }}</td>
+                <td class="actions">
+                    <a href="{% url 'mascotas:editar' m.pk %}">Editar</a>
+                    <a class="danger" href="{% url 'mascotas:eliminar' m.pk %}">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "atelier/_paginacion.html" %}
+    {% else %}
+    <div class="empty-state vacio-django">
+        <strong>{% if q %}Sin resultados para “{{ q }}”{% else %}No hay mascotas registradas{% endif %}</strong>
+        <a class="btn btn-primary" href="{% url 'mascotas:crear' %}">Registrar mascota</a>
+    </div>
+    {% endif %}
+</section>
+</div>
+{% endblock %}

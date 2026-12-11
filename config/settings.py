@@ -34,6 +34,9 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "atelier",
+    "propietarios",
+    "mascotas",
+    "veterinarios",
     "citas",
 ]
 

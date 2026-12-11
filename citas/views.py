@@ -4,14 +4,16 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views import View
 
+from . import servicios
 from .forms import CitaForm
 from .models import Cita
 
 
 class ListaCitasView(View):
     def get(self, request):
-        queryset = Cita.objects.all()
-        paginator = Paginator(queryset, 10)
+        busqueda = request.GET.get("q", "").strip()
+        queryset = servicios.listar(busqueda)
+        paginator = Paginator(queryset, servicios.REGISTROS_POR_PAGINA)
         page_obj = paginator.get_page(request.GET.get("page"))
         return render(
             request,
@@ -20,6 +22,7 @@ class ListaCitasView(View):
                 "page_obj": page_obj,
                 "citas": page_obj.object_list,
                 "total": paginator.count,
+                "q": busqueda,
                 "seccion_activa": "citas",
                 "page_title": "Citas",
                 "page_description": "Agenda veterinaria persistida en MySQL",
@@ -124,6 +127,6 @@ class EliminarCitaView(View):
 
     def post(self, request, pk):
         cita = get_object_or_404(Cita, pk=pk)
-        cita.delete()
-        messages.success(request, "La cita se eliminó correctamente.")
+        _, mensaje = servicios.eliminar(cita)
+        messages.success(request, mensaje)
         return redirect(reverse("citas:lista"))

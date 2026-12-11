@@ -1,15 +1,21 @@
 from django.shortcuts import render
 from django.views import View
 
-from citas.models import Cita
+from citas import servicios as citas_servicios
+from mascotas import servicios as mascotas_servicios
+from propietarios import servicios as propietarios_servicios
+from veterinarios import servicios as veterinarios_servicios
 
 
 class InicioView(View):
-    """Panel principal Odd Atelier (shell Django). Totales de citas desde MySQL."""
+    """
+    Panel principal Odd Atelier (shell Django).
+    Solo consume los contratos (servicios.py) de cada módulo: no conoce sus modelos.
+    """
 
     def get(self, request):
-        total_citas = Cita.objects.count()
-        recientes = Cita.objects.all()[:5]
+        total_citas = citas_servicios.contar()
+        recientes = citas_servicios.recientes(5)
         return render(
             request,
             "atelier/inicio.html",
@@ -18,6 +24,9 @@ class InicioView(View):
                 "page_title": "Dashboard",
                 "page_description": "Resumen general de Odd Atelier Vet",
                 "total_citas": total_citas,
+                "total_mascotas": mascotas_servicios.contar(),
+                "total_propietarios": propietarios_servicios.contar(),
+                "total_veterinarios": veterinarios_servicios.contar(solo_activos=True),
                 "citas_recientes": recientes,
             },
         )
@@ -25,8 +34,9 @@ class InicioView(View):
 
 class LegadoView(View):
     """
-    Módulos originales HTML/JS (localStorage): mascotas, propietarios, etc.
-    Se sirven dentro del mismo sitio Django con el shell Odd Atelier.
+    Módulos originales HTML/JS (localStorage) que aún no se migran a MySQL:
+    medicamentos y consultas. Mascotas, propietarios y veterinarios ya tienen
+    módulo Django propio; sus rutas antiguas se conservan para no romper enlaces.
     """
 
     SECCIONES = {

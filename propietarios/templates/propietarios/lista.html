@@ -1,0 +1,44 @@
+{% extends "atelier/base.html" %}
+{% block title %}Propietarios · Odd Atelier Vet{% endblock %}
+{% block content %}
+<div class="modulo-django">
+<section class="card">
+    <div class="card-header">
+        <div>
+            <h2>Gestión de propietarios</h2>
+            <p>{{ total }} registro{{ total|pluralize:"s" }} · 10 por página</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'propietarios:crear' %}"><i class="fa-solid fa-plus"></i> Nuevo propietario</a>
+    </div>
+    {% include "atelier/_buscador.html" with placeholder="Buscar por nombre, documento o correo" %}
+    {% if registros %}
+    <div class="table-container">
+        <table>
+            <thead><tr><th>Nombre</th><th>Documento</th><th>Teléfono</th><th>Correo</th><th>Mascotas</th><th>Acciones</th></tr></thead>
+            <tbody>
+            {% for p in registros %}
+            <tr>
+                <td><strong>{{ p.nombre }}</strong></td>
+                <td>{{ p.documento }}</td>
+                <td>{{ p.telefono|default:"—" }}</td>
+                <td>{{ p.correo|default:"—" }}</td>
+                <td>{{ p.total_mascotas }}</td>
+                <td class="actions">
+                    <a href="{% url 'propietarios:editar' p.pk %}">Editar</a>
+                    <a class="danger" href="{% url 'propietarios:eliminar' p.pk %}">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "atelier/_paginacion.html" %}
+    {% else %}
+    <div class="empty-state vacio-django">
+        <strong>{% if q %}Sin resultados para “{{ q }}”{% else %}No hay propietarios registrados{% endif %}</strong>
+        <a class="btn btn-primary" href="{% url 'propietarios:crear' %}">Registrar propietario</a>
+    </div>
+    {% endif %}
+</section>
+</div>
+{% endblock %}

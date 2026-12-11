@@ -12,6 +12,7 @@
         </a>
     </div>
 
+    {% include "atelier/_buscador.html" with placeholder="Buscar por mascota, propietario, veterinario, motivo o estado" %}
     {% if citas %}
     <div class="table-container">
         <table>
@@ -19,6 +20,7 @@
                 <tr>
                     <th>Mascota</th>
                     <th>Propietario</th>
+                    <th>Veterinario</th>
                     <th>Fecha</th>
                     <th>Hora</th>
                     <th>Motivo</th>
@@ -29,8 +31,9 @@
             <tbody>
                 {% for cita in citas %}
                 <tr>
-                    <td>{{ cita.mascota }}</td>
-                    <td>{{ cita.propietario }}</td>
+                    <td><strong>{{ cita.mascota.nombre }}</strong></td>
+                    <td>{{ cita.mascota.propietario.nombre }}</td>
+                    <td>{{ cita.veterinario.nombre|default:"Sin asignar" }}</td>
                     <td>{{ cita.fecha|date:"d/m/Y" }}</td>
                     <td>{{ cita.hora|time:"H:i" }}</td>
                     <td>{{ cita.motivo }}</td>
@@ -45,21 +48,11 @@
         </table>
     </div>
 
-    {% if page_obj.paginator.num_pages > 1 %}
-    <div class="pagination">
-        {% if page_obj.has_previous %}
-        <a class="btn btn-secondary" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
-        {% endif %}
-        <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
-        {% if page_obj.has_next %}
-        <a class="btn btn-secondary" href="?page={{ page_obj.next_page_number }}">Siguiente</a>
-        {% endif %}
-    </div>
-    {% endif %}
+    {% include "atelier/_paginacion.html" %}
     {% else %}
     <div class="empty-state" style="padding:40px;text-align:center;">
         <div class="empty-state-inner" style="display:flex;flex-direction:column;align-items:center;gap:8px;">
-            <strong>No hay citas en MySQL</strong>
+            <strong>{% if q %}Sin resultados para “{{ q }}”{% else %}No hay citas en MySQL{% endif %}</strong>
             <span style="color:#777;">Usa “Nueva cita” para registrar la primera.</span>
             <a class="btn btn-primary" href="{% url 'citas:crear' %}">Registrar cita</a>
         </div>

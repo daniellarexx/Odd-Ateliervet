@@ -5,21 +5,22 @@
     <div class="card-header">
         <div>
             <h2>{{ titulo }}</h2>
-            <p>Formulario Django · validación en español · guardado en MySQL</p>
+            <p>Formulario Django · reglas de agenda · guardado en MySQL</p>
+            {% if cita and not cita.veterinario %}<p class="nota-integridad">Esta cita fue creada antes del módulo Veterinarios: asígnale uno para guardar cambios.</p>{% endif %}
         </div>
     </div>
     <form method="post" novalidate>
         {% csrf_token %}
         <div class="form-grid">
             <div class="form-group">
-                <label for="{{ form.propietario.id_for_label }}">Propietario</label>
-                {{ form.propietario }}
-                {{ form.propietario.errors }}
-            </div>
-            <div class="form-group">
-                <label for="{{ form.mascota.id_for_label }}">Mascota</label>
+                <label for="{{ form.mascota.id_for_label }}">Mascota (propietario)</label>
                 {{ form.mascota }}
                 {{ form.mascota.errors }}
+            </div>
+            <div class="form-group">
+                <label for="{{ form.veterinario.id_for_label }}">Veterinario</label>
+                {{ form.veterinario }}
+                {{ form.veterinario.errors }}
             </div>
             <div class="form-group">
                 <label for="{{ form.fecha.id_for_label }}">Fecha</label>
@@ -43,7 +44,7 @@
             </div>
         </div>
         {% if form.non_field_errors %}
-        <ul class="errorlist">{{ form.non_field_errors }}</ul>
+        <div class="errores-generales">{{ form.non_field_errors }}</div>
         {% endif %}
         <div class="form-actions">
             <a class="btn btn-secondary" href="{% url 'citas:lista' %}">Cancelar</a>

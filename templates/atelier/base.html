@@ -35,17 +35,17 @@
                 </a>
             </li>
             <li>
-                <a class="menu-item {% if seccion_activa == 'mascotas' %}active{% endif %}" href="{% url 'atelier:legado' 'mascotas' %}">
+                <a class="menu-item {% if seccion_activa == 'mascotas' %}active{% endif %}" href="{% url 'mascotas:lista' %}">
                     <i class="fa-solid fa-paw"></i><span>Mascotas</span>
                 </a>
             </li>
             <li>
-                <a class="menu-item {% if seccion_activa == 'propietarios' %}active{% endif %}" href="{% url 'atelier:legado' 'propietarios' %}">
+                <a class="menu-item {% if seccion_activa == 'propietarios' %}active{% endif %}" href="{% url 'propietarios:lista' %}">
                     <i class="fa-solid fa-users"></i><span>Propietarios</span>
                 </a>
             </li>
             <li>
-                <a class="menu-item {% if seccion_activa == 'veterinarios' %}active{% endif %}" href="{% url 'atelier:legado' 'veterinarios' %}">
+                <a class="menu-item {% if seccion_activa == 'veterinarios' %}active{% endif %}" href="{% url 'veterinarios:lista' %}">
                     <i class="fa-solid fa-user-doctor"></i><span>Veterinarios</span>
                 </a>
             </li>

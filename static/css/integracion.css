@@ -156,3 +156,64 @@ body.django-shell .sidebar a.menu-item {
     display: flex;
     width: 100%;
 }
+
+/* ---- Módulos Django (propietarios, mascotas, veterinarios) ---- */
+.modulo-django .form-grid,
+.citas-django .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.modulo-django .form-group { display: flex; flex-direction: column; gap: 7px; }
+.modulo-django .form-group.full { grid-column: 1 / -1; }
+.modulo-django .form-control {
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--gray-300);
+    border-radius: 10px;
+    font: inherit;
+}
+.modulo-django .form-control:focus {
+    outline: none;
+    border-color: var(--ruby);
+    box-shadow: 0 0 0 3px rgba(155, 0, 38, 0.1);
+}
+.modulo-django input.form-check { width: 20px; height: 20px; min-height: 0; }
+.modulo-django .errorlist { margin: 0; padding: 0; list-style: none; color: var(--danger); font-size: 12px; }
+.modulo-django .form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.modulo-django .pagination {
+    display: flex; gap: 10px; align-items: center; justify-content: center;
+    margin-top: 18px; flex-wrap: wrap;
+}
+.modulo-django .actions a.danger,
+.citas-django .actions a.danger { color: var(--danger); font-weight: 700; }
+.modulo-django .actions a + a,
+.citas-django .actions a + a { margin-left: 10px; }
+
+.buscador-django { display: flex; gap: 10px; margin: 0 0 16px; flex-wrap: wrap; }
+.buscador-django .form-control {
+    flex: 1 1 260px; min-height: 42px; padding: 8px 12px;
+    border: 1px solid var(--gray-300); border-radius: 10px; font: inherit;
+}
+.errores-generales {
+    margin-bottom: 14px; padding: 10px 12px; border-radius: 10px;
+    background: var(--danger-soft); color: var(--danger); font-size: 13px;
+}
+.errores-generales .errorlist { margin: 0; padding-left: 16px; }
+.nota-integridad { font-size: 12px; color: var(--gray-600); }
+.vacio-django {
+    padding: 40px; text-align: center; display: flex;
+    flex-direction: column; align-items: center; gap: 10px;
+}
+a.stat-card { text-decoration: none; color: inherit; }
+
+@media (max-width: 700px) {
+    .modulo-django .form-grid { grid-template-columns: 1fr; }
+}
+
+/* Corrección (pruebas GA8): en el shell Django, #app-container tenía width:100%
+   más el margen del menú lateral y la página se desbordaba hacia la derecha. */
+body.django-shell #app-container {
+    width: auto;
+    max-width: none;
+}

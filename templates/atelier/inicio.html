@@ -6,36 +6,31 @@
         <p class="welcome-kicker">Panel principal</p>
         <h2>Bienvenido a <span>Odd Atelier Vet</span></h2>
         <p>
-            Aplicación unificada: el menú <strong>Citas</strong> usa
-            <strong>Django + MySQL</strong>. El resto de módulos conserva
-            la interfaz Odd Atelier con almacenamiento local (localStorage)
-            hasta futuras migraciones.
+            Aplicación unificada: <strong>Citas, Mascotas, Propietarios y Veterinarios</strong>
+            usan <strong>Django + MySQL</strong> y están conectados entre sí.
+            Medicamentos y Consultas conservan la interfaz Odd Atelier con
+            almacenamiento local (localStorage) hasta la siguiente fase.
         </p>
     </div>
 </div>
 
 <div class="stats-grid" style="margin-top:18px;">
-    <div class="stat-card">
+    <a class="stat-card" href="{% url 'citas:lista' %}">
         <div class="stat-icon"><i class="fa-regular fa-calendar"></i></div>
-        <div class="stat-info">
-            <span>Citas en MySQL</span>
-            <strong>{{ total_citas }}</strong>
-        </div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-icon"><i class="fa-solid fa-database"></i></div>
-        <div class="stat-info">
-            <span>Backend</span>
-            <strong style="font-size:18px;">Django</strong>
-        </div>
-    </div>
-    <div class="stat-card">
+        <div class="stat-info"><span>Citas</span><strong>{{ total_citas }}</strong></div>
+    </a>
+    <a class="stat-card" href="{% url 'mascotas:lista' %}">
         <div class="stat-icon"><i class="fa-solid fa-paw"></i></div>
-        <div class="stat-info">
-            <span>Otros módulos</span>
-            <strong style="font-size:16px;">localStorage</strong>
-        </div>
-    </div>
+        <div class="stat-info"><span>Mascotas</span><strong>{{ total_mascotas }}</strong></div>
+    </a>
+    <a class="stat-card" href="{% url 'propietarios:lista' %}">
+        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="stat-info"><span>Propietarios</span><strong>{{ total_propietarios }}</strong></div>
+    </a>
+    <a class="stat-card" href="{% url 'veterinarios:lista' %}">
+        <div class="stat-icon"><i class="fa-solid fa-user-doctor"></i></div>
+        <div class="stat-info"><span>Veterinarios activos</span><strong>{{ total_veterinarios }}</strong></div>
+    </a>
 </div>
 
 <div class="card" style="margin-top:18px;">
@@ -53,6 +48,7 @@
                 <tr>
                     <th>Mascota</th>
                     <th>Propietario</th>
+                    <th>Veterinario</th>
                     <th>Fecha</th>
                     <th>Hora</th>
                     <th>Estado</th>
@@ -61,8 +57,9 @@
             <tbody>
                 {% for cita in citas_recientes %}
                 <tr>
-                    <td>{{ cita.mascota }}</td>
-                    <td>{{ cita.propietario }}</td>
+                    <td>{{ cita.mascota.nombre }}</td>
+                    <td>{{ cita.mascota.propietario.nombre }}</td>
+                    <td>{{ cita.veterinario.nombre|default:"Sin asignar" }}</td>
                     <td>{{ cita.fecha|date:"d/m/Y" }}</td>
                     <td>{{ cita.hora|time:"H:i" }}</td>
                     <td><span class="badge-mysql">{{ cita.estado }}</span></td>

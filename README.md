@@ -1,8 +1,8 @@
 # Odd Atelier Vet — módulos codificados y probados (Django + MySQL)
 
-Aplicación web **única** de Odd Atelier Vet. El diseño y el menú lateral se sirven con **Django**. El módulo **Citas** implementa CRUD completo con persistencia en **MySQL**. Los demás módulos del menú conservan la interfaz HTML/JS original con **localStorage** (aún no migrados a MySQL).
+Aplicación web **única** de Odd Atelier Vet. El diseño y el menú lateral se sirven con **Django**. Los módulos **Citas, Propietarios, Mascotas y Veterinarios** tienen CRUD completo con persistencia en **MySQL** y están integrados entre sí (llaves foráneas + contratos `servicios.py`). Medicamentos y Consultas conservan la interfaz HTML/JS original con **localStorage** (siguiente fase).
 
-**Evidencia SENA:** Módulos de software codificados y probados  
+**Evidencia SENA:** GA8-220501096-AA1-EV01 · Módulos de software codificados y probados  
 **Proyecto:** Odd Atelier Vet · Clínica veterinaria  
 **Repositorio:** https://github.com/daniellarexx/Odd-Ateliervet  
 **Puerto de demo:** http://127.0.0.1:8000/
@@ -15,9 +15,14 @@ La carga estática original de este repositorio (Index.html, app.js, estilos.css
 
 | Menú | Tecnología | Persistencia |
 |------|------------|--------------|
-| Inicio | Plantilla Django | Totales de citas desde MySQL |
-| **Citas** | Django CRUD (ModelForm) | **MySQL** |
-| Mascotas, Propietarios, Veterinarios, Medicamentos, Consultas | Interfaz Odd Atelier HTML/JS | **localStorage** |
+| Inicio | Plantilla Django | Totales de los 4 módulos desde MySQL (vía contratos) |
+| **Citas** | Django CRUD + reglas de agenda | **MySQL** (FK a Mascota y Veterinario) |
+| **Propietarios** | Django CRUD | **MySQL** |
+| **Mascotas** | Django CRUD | **MySQL** (FK a Propietario) |
+| **Veterinarios** | Django CRUD + activo/inactivo | **MySQL** |
+| Medicamentos, Consultas | Interfaz Odd Atelier HTML/JS | **localStorage** |
+
+Cada app tiene `servicios.py`: es su contrato público. Los demás módulos solo usan esas funciones (nunca el modelo de otro módulo).
 
 ## Requisitos
 
@@ -64,7 +69,9 @@ FLUSH PRIVILEGES;
 
 ```bash
 python manage.py migrate
-python manage.py seed_citas        # opcional: datos de demo (>10 citas)
+python manage.py cargar_veterinarios     # veterinarios iniciales
+python manage.py seed_citas              # opcional: datos de demo conectados (>10 citas)
+python manage.py createsuperuser         # opcional: usuario para /admin/
 python manage.py runserver 8000
 ```
 
@@ -73,15 +80,20 @@ Abre: **http://127.0.0.1:8000/**
 - Inicio: http://127.0.0.1:8000/
 - Citas (MySQL): http://127.0.0.1:8000/citas/
 - Nueva cita: http://127.0.0.1:8000/citas/nueva/
-- Otros módulos: menú lateral (misma app, localStorage)
+- Propietarios: http://127.0.0.1:8000/propietarios/
+- Mascotas: http://127.0.0.1:8000/mascotas/
+- Veterinarios: http://127.0.0.1:8000/veterinarios/
+- Medicamentos / Consultas: menú lateral (misma app, localStorage)
+
+> Si tu base ya tenía citas del modelo anterior (propietario y mascota en texto), `migrate` las convierte sin perderlas (migración `citas/0002_integracion_modulos`). Haz un respaldo antes: `mysqldump -u odd_user -p odd_atelier_vet > respaldo.sql`.
 
 ## 4. Pruebas automatizadas
 
 ```bash
-python manage.py test citas -v 2
+python manage.py test -v 2        # 48 pruebas
 ```
 
-Cubren: listar, crear válido, crear inválido (no guarda), editar, eliminar solo con POST, paginación de **10** registros por página.
+Cubren: CRUD de los 4 módulos, validaciones, reglas de negocio (RN-01 a RN-13), integridad referencial, paginación de **10**, búsqueda, bajo acoplamiento entre módulos, flujo de integración completo y la migración de datos antiguos.
 
 ## Estructura del proyecto
 
@@ -94,20 +106,16 @@ Odd-Ateliervet/
   .env.example
   docker-compose.yml
   config/          # settings, urls raíz
-  atelier/         # shell Odd Atelier (inicio + módulos legado)
-  citas/           # CRUD MySQL + tests
+  atelier/         # shell Odd Atelier: inicio, módulos legado, núcleo compartido (formularios.py, vistas.py)
+  propietarios/    # módulo Propietarios (models, servicios, forms, views, tests)
+  mascotas/        # módulo Mascotas
+  veterinarios/    # módulo Veterinarios (+ comando cargar_veterinarios)
+  citas/           # módulo Citas + reglas de agenda (servicios.py)
   templates/       # plantillas del shell
   static/          # CSS/JS/assets Odd Atelier
   legacy-html/     # upload HTML estático previo (conservado)
 ```
 
-## Entrega SENA (checklist)
+## Documentación de la evidencia GA8
 
-1. Proyecto funcional Odd Atelier + Citas (Python/Django/MySQL) en `:8000`
-2. CRUD crear / listar / editar / eliminar citas
-3. Validaciones + paginación máximo 10 por página
-4. Pruebas automatizadas + verificación en navegador
-5. Repositorio GitHub con el código + URL en el documento
-6. ZIP del proyecto sin `.venv`, secretos ni `.env` con contraseñas
-7. README con instalación, MySQL, ejecución y pruebas
-8. Documento de entrega (nombre de evidencia, proyecto, enlace GitHub)
+El PDF `Documentacion_GA8-220501096-AA1-EV01.pdf` (en la carpeta de entrega) contiene análisis, módulos, mapa de conexiones, requerimientos, reglas de negocio, criterios de aceptación, matriz de trazabilidad, pruebas y conclusiones. Las evidencias reales (salidas de pruebas, capturas y video) están en la carpeta `evidencias/` de la entrega.

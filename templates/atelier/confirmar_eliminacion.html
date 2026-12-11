@@ -1,0 +1,24 @@
+{% extends "atelier/base.html" %}
+{% block title %}{{ page_title }} · Odd Atelier Vet{% endblock %}
+{% block content %}
+<div class="modulo-django">
+<section class="card">
+    <div class="card-header">
+        <div>
+            <h2>Confirmar eliminación</h2>
+            <p>La eliminación solo ocurre con POST (no con un enlace GET).</p>
+        </div>
+    </div>
+    <p>¿Eliminar el registro <strong>{{ objeto }}</strong>?</p>
+    <p class="nota-integridad">Si el registro está relacionado con otros módulos, el sistema no lo
+        eliminará y te indicará el motivo (integridad referencial).</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <a class="btn btn-secondary" href="{% url url_cancelar %}">Cancelar</a>
+            <button class="btn btn-danger" type="submit">Sí, eliminar</button>
+        </div>
+    </form>
+</section>
+</div>
+{% endblock %}

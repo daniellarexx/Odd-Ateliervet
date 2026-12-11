@@ -8,12 +8,12 @@ class CitaAdmin(admin.ModelAdmin):
     list_display = (
         "id",
         "mascota",
-        "propietario",
+        "veterinario",
         "fecha",
         "hora",
         "estado",
         "motivo",
     )
-    list_filter = ("estado", "fecha")
-    search_fields = ("mascota", "propietario", "motivo")
+    list_filter = ("estado", "fecha", "veterinario")
+    search_fields = ("mascota__nombre", "mascota__propietario__nombre", "motivo")
     ordering = ("-fecha", "-hora")
