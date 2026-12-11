@@ -1,4 +1,4 @@
-> **Nota:** este checklist corresponde a la entrega anterior (solo Citas en MySQL). Para la evidencia GA8-220501096-AA1-EV01 ver `README.md` y el PDF de la entrega.
+> **Nota:** este checklist corresponde a la entrega anterior (solo Citas en MySQL). Para la evidencia GA8-220501096-AA1-EV01 · Desarrollar software a partir de la integración de sus módulos componentes ver `README.md` y el PDF de la entrega.
 
 # Checklist SENA — Módulos de software codificados y probados
 

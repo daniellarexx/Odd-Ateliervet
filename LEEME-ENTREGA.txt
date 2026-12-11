@@ -1,5 +1,5 @@
 ODD ATELIER VET — ENTREGA SENA
-Evidencia: GA8-220501096-AA1-EV01 · Módulos de software codificados y probados
+Evidencia: GA8-220501096-AA1-EV01 · Desarrollar software a partir de la integración de sus módulos componentes
 
 Una sola app: http://127.0.0.1:8000/
 - Citas, Propietarios, Mascotas, Veterinarios -> Django + MySQL, integrados

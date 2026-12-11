@@ -1,8 +1,8 @@
-# Odd Atelier Vet — módulos codificados y probados (Django + MySQL)
+# Odd Atelier Vet (Django + MySQL)
 
 Aplicación web **única** de Odd Atelier Vet. El diseño y el menú lateral se sirven con **Django**. Los módulos **Citas, Propietarios, Mascotas y Veterinarios** tienen CRUD completo con persistencia en **MySQL** y están integrados entre sí (llaves foráneas + contratos `servicios.py`). Medicamentos y Consultas conservan la interfaz HTML/JS original con **localStorage** (siguiente fase).
 
-**Evidencia SENA:** GA8-220501096-AA1-EV01 · Módulos de software codificados y probados  
+**Evidencia SENA:** GA8-220501096-AA1-EV01 · Desarrollar software a partir de la integración de sus módulos componentes  
 **Proyecto:** Odd Atelier Vet · Clínica veterinaria  
 **Repositorio:** https://github.com/daniellarexx/Odd-Ateliervet  
 **Aplicación en línea:** https://daniellarexx.pythonanywhere.com  
@@ -121,6 +121,6 @@ Odd-Ateliervet/
   legacy-html/     # upload HTML estático previo (conservado)
 ```
 
-## Documentación de la evidencia GA8
+## Documentación de la evidencia
 
 El PDF `Documentacion_GA8-220501096-AA1-EV01.pdf` (en la carpeta de entrega) contiene análisis, módulos, mapa de conexiones, requerimientos, reglas de negocio, criterios de aceptación, matriz de trazabilidad, pruebas y conclusiones. Las evidencias reales (salidas de pruebas, capturas y video) están en la carpeta `evidencias/` de la entrega.
